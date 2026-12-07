@@ -118,12 +118,16 @@ while  partyDict[RP]["HP"] > 0 and enemyDict[RE]["HP"] > 0:
             PartyAttackChance = D20 + partyDict[RP]["AtkMod"]
             if D20 == 20:
                 enemyDict[RE]["HP"] = enemyDict[RE]["HP"] - partyDict[RP]["Damage"] * 2
+                print("---------------")
                 print("Critical Hit!")
             elif PartyAttackChance >= enemyDict[RE]["AC"]:
                 enemyDict[RE]["HP"] = enemyDict[RE]["HP"] - partyDict[RP]["Damage"]
                 print("HIT FOR", partyDict[RP]["Damage"], "Enemy HP at", enemyDict[RE]["HP"])
                 print("---------------")
-            elif D20 == 1 or not PartyAttackChance >= partyDict[RP]["AC"] or not D20 == 20:
+            elif D20 == 1:
+                print("---------------")
+                print("Critical Miss")
+            else:
                 print("Miss")
                 print("---------------")
     if partyDict[RP]["Init"] + PD20 <= enemyDict[RE]["Init"] + ED20 or Turn == 2 :
@@ -131,10 +135,17 @@ while  partyDict[RP]["HP"] > 0 and enemyDict[RE]["HP"] > 0:
         print("Enemy Turn")
         D20 = random.randint(1,20)
         EnemyAttackChance = D20 + enemyDict[RE]["AtkMod"]
-        if EnemyAttackChance >= partyDict[RP]["AC"]:
+        if D20 == 20:
+            partyDict[RP]["HP"] = partyDict[RP]["HP"] - enemyDict[RE]["Damage"] * 2
+            print("---------------")
+            print("Critical Hit!")
+        elif EnemyAttackChance >= partyDict[RP]["AC"]:
             partyDict[RP]["HP"] = partyDict[RP]["HP"] - enemyDict[RE]["Damage"]
             print("HIT FOR", enemyDict[RE]["Damage"], "Current HP at", partyDict[RP]["HP"])
             print("---------------")
+        elif D20 == 1:
+            print("---------------")
+            print("Critical Miss")
         else:
             print("Miss")
             print("---------------")
