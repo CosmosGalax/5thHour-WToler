@@ -109,19 +109,22 @@ RE = random.choice(RenemyDict)
 RP = random.choice(RpartyDict)
 Turn = 0
 print(RE, RP)
-while not partyDict[RP]["HP"] < 0 or enemyDict[RE]["HP"] < 0:
+while  partyDict[RP]["HP"] > 0 and enemyDict[RE]["HP"] > 0:
     if partyDict[RP]["Init"] + PD20 >= enemyDict[RE]["Init"] + ED20 or Turn == 1:
+        D20 = random.randint(1,20)
         Turn = 2
         input1 = input('Attack? Y/N')
         if input1 == "Y":
-            print(D20)
             PartyAttackChance = D20 + partyDict[RP]["AtkMod"]
-            print(PartyAttackChance)
-            if PartyAttackChance >= partyDict[RP]["AC"]:
+            if D20 == 20:
+                enemyDict[RE]["HP"] = enemyDict[RE]["HP"] - partyDict[RP]["Damage"] * 2
+            elif PartyAttackChance >= enemyDict[RE]["AC"]:
                 enemyDict[RE]["HP"] = enemyDict[RE]["HP"] - partyDict[RP]["Damage"]
                 print("HIT FOR", partyDict[RP]["Damage"], "Enemy HP at", enemyDict[RE]["HP"])
-            else:
+                print("---------------")
+            elif D20 == 0 or not PartyAttackChance >= partyDict[RP]["AC"] or not D20 == 20:
                 print("Miss")
+                print("---------------")
     if partyDict[RP]["Init"] + PD20 <= enemyDict[RE]["Init"] + ED20 or Turn == 2 :
         Turn = 1
         print("Enemy Turn")
@@ -130,5 +133,13 @@ while not partyDict[RP]["HP"] < 0 or enemyDict[RE]["HP"] < 0:
         if EnemyAttackChance >= partyDict[RP]["AC"]:
             partyDict[RP]["HP"] = partyDict[RP]["HP"] - enemyDict[RE]["Damage"]
             print("HIT FOR", enemyDict[RE]["Damage"], "Current HP at", partyDict[RP]["HP"])
+            print("---------------")
         else:
             print("Miss")
+            print("---------------")
+    if partyDict[RP]["HP"] <= 0:
+        print("Game Over")
+    elif enemyDict[RE]["HP"] <= 0:
+        print(" You Won!")
+    else:
+        pass
